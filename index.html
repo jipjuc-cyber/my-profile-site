@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="jipjuc - 고형제제조1팀 팀장 프로필" />
+  <title>jipjuc | 프로필</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            forest: {
+              50:  '#eef6f1',
+              100: '#d4e8db',
+              500: '#2a6b4e',
+              600: '#1f5a40',
+              700: '#194b35',
+              800: '#133a29',
+              900: '#0c2a1d',
+            },
+            cream:    '#fefaf0',
+            butter:   '#fff5d6',
+            sunshine: '#f5d547',
+            coral:    '#d9442b',
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* === 콘텐츠는 기본 visible. JS 실패 시에도 무조건 보이도록. === */
+    @keyframes fadeUp {
+      0%   { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    html.reveal-ready .reveal { opacity: 0; transform: translateY(20px); }
+    html.reveal-ready .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    html { scroll-padding-top: 64px; }
+
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* 라벨 마크: 짧은 선 + 텍스트 */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: #d9442b;
+      flex-shrink: 0;
+    }
+    .section-label.on-dark::before { background: #f5d547; }
+
+    /* Hero 텍스트 강조 */
+    .display-heading {
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+    }
+  </style>
+</head>
+
+<body class="bg-cream dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans antialiased transition-colors duration-300">
+
+  <!-- ============ NAVIGATION (진한 그린) ============ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-forest-700 dark:bg-forest-900 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+
+        <a href="#hero" class="text-lg font-black tracking-tight text-sunshine">jipjuc<span class="text-white">.</span></a>
+
+        <div class="hidden md:flex items-center gap-0.5">
+          <a href="#about"    class="nav-link px-4 py-2 rounded-md text-sm font-medium text-forest-100 hover:text-sunshine transition-colors">About</a>
+          <a href="#skills"   class="nav-link px-4 py-2 rounded-md text-sm font-medium text-forest-100 hover:text-sunshine transition-colors">Skills</a>
+          <a href="#projects" class="nav-link px-4 py-2 rounded-md text-sm font-medium text-forest-100 hover:text-sunshine transition-colors">Projects</a>
+          <a href="#contact"  class="nav-link px-4 py-2 rounded-md text-sm font-medium text-forest-100 hover:text-sunshine transition-colors">Contact</a>
+
+          <button id="theme-toggle" aria-label="다크모드 전환"
+            class="ml-3 p-2 rounded-md text-forest-100 hover:text-sunshine hover:bg-forest-800 transition-colors">
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="md:hidden flex items-center gap-1">
+          <button id="theme-toggle-mobile" aria-label="다크모드 전환"
+            class="p-2 rounded-md text-forest-100 hover:text-sunshine hover:bg-forest-800 transition-colors">
+            <svg id="icon-sun-m" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+            </svg>
+            <svg id="icon-moon-m" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+          <button id="menu-toggle" aria-label="메뉴 열기"
+            class="p-2 rounded-md text-forest-100 hover:text-sunshine hover:bg-forest-800 transition-colors">
+            <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden bg-forest-800 border-t border-forest-900">
+      <div class="px-6 py-3 flex flex-col gap-1">
+        <a href="#about"    class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-forest-100 hover:text-sunshine hover:bg-forest-900 transition-colors">About</a>
+        <a href="#skills"   class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-forest-100 hover:text-sunshine hover:bg-forest-900 transition-colors">Skills</a>
+        <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-forest-100 hover:text-sunshine hover:bg-forest-900 transition-colors">Projects</a>
+        <a href="#contact"  class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-forest-100 hover:text-sunshine hover:bg-forest-900 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+    <!-- ============ HERO (옐로우 배경, 컴팩트) ============ -->
+    <section id="hero" class="pt-28 pb-16 md:pt-32 md:pb-20 px-6 bg-sunshine dark:bg-zinc-900">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-5 gap-10 items-center">
+
+        <div class="md:col-span-3 text-center md:text-left" style="animation: fadeUp 0.7s ease-out both;">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-700 text-sunshine text-[11px] font-bold tracking-widest uppercase mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-sunshine"></span>
+            고형제제조1팀 팀장
+          </div>
+
+          <h1 class="display-heading text-5xl md:text-6xl lg:text-7xl mb-4">
+            <span class="text-coral">안녕하세요,</span><br />
+            <span class="text-forest-800 dark:text-white">jipjuc 입니다</span>
+          </h1>
+
+          <p class="text-base md:text-lg text-forest-800/80 dark:text-zinc-300 leading-relaxed mb-7 max-w-md mx-auto md:mx-0">
+            아직 배울 게 많은 신임 팀장입니다.<br class="hidden sm:block" />
+            팀과 함께 성장하고, 기록하고, 공유하는 삶을 지향합니다.
+          </p>
+
+          <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+            <a href="mailto:jipjuc@gmail.com"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest-700 hover:bg-forest-800 text-white text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              이메일 보내기
+            </a>
+            <a href="https://github.com/jipjuc" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-forest-700 text-forest-700 dark:text-zinc-200 dark:border-zinc-200 text-sm font-bold hover:bg-forest-700 hover:text-white transition-all duration-200 hover:-translate-y-0.5">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              GitHub 방문
+            </a>
+          </div>
+        </div>
+
+        <!-- 우측 일러스트 카드 -->
+        <div class="md:col-span-2 flex justify-center" style="animation: fadeUp 0.7s 0.15s ease-out both;">
+          <div class="relative w-56 h-56 md:w-64 md:h-64">
+            <div class="absolute inset-0 rounded-3xl bg-forest-700 rotate-6"></div>
+            <div class="absolute inset-0 rounded-3xl bg-coral -rotate-3 flex items-center justify-center">
+              <div class="text-center">
+                <div class="text-[10px] font-bold tracking-[0.3em] text-white/80 uppercase mb-2">Profile</div>
+                <div class="text-6xl mb-2">👋</div>
+                <div class="text-white font-black text-xl tracking-tight">jipjuc</div>
+                <div class="text-white/80 text-xs mt-1 font-medium">since 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ ABOUT (크림 배경) ============ -->
+    <section id="about" class="py-16 md:py-20 px-6 bg-cream dark:bg-zinc-900">
+      <div class="max-w-5xl mx-auto">
+
+        <div class="reveal section-label mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-coral">About Me</span>
+        </div>
+        <h2 class="reveal text-3xl md:text-4xl font-black tracking-tight text-forest-800 dark:text-white mb-10">자기소개</h2>
+
+        <div class="reveal grid md:grid-cols-5 gap-8 md:gap-12 items-start">
+          <div class="md:col-span-3 space-y-4 text-forest-800/80 dark:text-zinc-400 text-base leading-relaxed">
+            <p>
+              저는 <strong class="text-forest-800 dark:text-white font-bold">고형제제조1팀의 팀장</strong>으로서
+              제조 현장에서 팀원들과 함께 일하고 있습니다.
+              신임 팀장으로서 아직 부족한 점이 많지만, 매일 조금씩 성장하는 것을 목표로 삼고 있습니다.
+            </p>
+            <p>
+              팀의 목표를 달성하기 위해 적극적으로 소통하고,
+              데이터를 기반으로 의사결정하는 것을 좋아합니다.
+              새로운 도구와 기술을 배워 업무 효율을 높이는 데 관심이 많습니다.
+            </p>
+            <p>
+              이 페이지는 제가 배우고 만들어 온 것들을 기록하고
+              공유하기 위해 직접 만든 공간입니다.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 grid grid-cols-2 gap-3">
+            <div class="p-5 rounded-2xl bg-white dark:bg-zinc-800 border border-forest-100 dark:border-zinc-700">
+              <div class="text-2xl font-black text-forest-700 dark:text-forest-100 mb-1">팀장</div>
+              <div class="text-[10px] text-forest-800/60 dark:text-zinc-500 font-bold uppercase tracking-widest">현재 역할</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-coral text-white">
+              <div class="text-2xl font-black mb-1">제조</div>
+              <div class="text-[10px] text-white/80 font-bold uppercase tracking-widest">전문 분야</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-sunshine text-forest-800">
+              <div class="text-2xl font-black mb-1">성장</div>
+              <div class="text-[10px] text-forest-800/70 font-bold uppercase tracking-widest">지향 가치</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-forest-700 text-white">
+              <div class="text-2xl font-black mb-1">공유</div>
+              <div class="text-[10px] text-sunshine font-bold uppercase tracking-widest">행동 방식</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SKILLS (화이트) ============ -->
+    <section id="skills" class="py-16 md:py-20 px-6 bg-white dark:bg-zinc-950 border-y border-forest-100 dark:border-zinc-800">
+      <div class="max-w-5xl mx-auto">
+
+        <div class="reveal section-label mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-coral">Tech Stack</span>
+        </div>
+        <h2 class="reveal text-3xl md:text-4xl font-black tracking-tight text-forest-800 dark:text-white mb-2">기술 스택</h2>
+        <p class="reveal text-forest-800/60 dark:text-zinc-400 mb-10 text-sm">현재 사용하고 학습 중인 기술들입니다</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+          <div class="reveal group flex items-center gap-3 p-5 rounded-2xl bg-cream dark:bg-zinc-900 border border-forest-100 dark:border-zinc-800 hover:border-coral hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-coral flex items-center justify-center text-white font-black flex-shrink-0">H</div>
+            <div>
+              <div class="font-bold text-forest-800 dark:text-zinc-200 text-sm">HTML</div>
+              <div class="text-xs text-forest-800/60 dark:text-zinc-500 mt-0.5">마크업</div>
+            </div>
+          </div>
+
+          <div class="reveal group flex items-center gap-3 p-5 rounded-2xl bg-cream dark:bg-zinc-900 border border-forest-100 dark:border-zinc-800 hover:border-coral hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-forest-700 flex items-center justify-center text-white font-black flex-shrink-0">C</div>
+            <div>
+              <div class="font-bold text-forest-800 dark:text-zinc-200 text-sm">CSS</div>
+              <div class="text-xs text-forest-800/60 dark:text-zinc-500 mt-0.5">스타일링</div>
+            </div>
+          </div>
+
+          <div class="reveal group flex items-center gap-3 p-5 rounded-2xl bg-cream dark:bg-zinc-900 border border-forest-100 dark:border-zinc-800 hover:border-coral hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-sunshine flex items-center justify-center text-forest-800 text-xs font-black flex-shrink-0">JS</div>
+            <div>
+              <div class="font-bold text-forest-800 dark:text-zinc-200 text-sm">JavaScript</div>
+              <div class="text-xs text-forest-800/60 dark:text-zinc-500 mt-0.5">인터랙션</div>
+            </div>
+          </div>
+
+          <div class="reveal group flex items-center gap-3 p-5 rounded-2xl bg-cream dark:bg-zinc-900 border border-forest-100 dark:border-zinc-800 hover:border-coral hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-forest-700 flex items-center justify-center text-sunshine text-xs font-black flex-shrink-0">TW</div>
+            <div>
+              <div class="font-bold text-forest-800 dark:text-zinc-200 text-sm">Tailwind CSS</div>
+              <div class="text-xs text-forest-800/60 dark:text-zinc-500 mt-0.5">유틸리티 CSS</div>
+            </div>
+          </div>
+
+          <div class="reveal group flex items-center gap-3 p-5 rounded-2xl bg-cream dark:bg-zinc-900 border border-forest-100 dark:border-zinc-800 hover:border-coral hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-coral flex items-center justify-center text-white text-[10px] font-black flex-shrink-0">Git</div>
+            <div>
+              <div class="font-bold text-forest-800 dark:text-zinc-200 text-sm">Git</div>
+              <div class="text-xs text-forest-800/60 dark:text-zinc-500 mt-0.5">버전 관리</div>
+            </div>
+          </div>
+
+          <div class="reveal group flex items-center gap-3 p-5 rounded-2xl bg-cream dark:bg-zinc-900 border border-dashed border-forest-200 dark:border-zinc-700 hover:border-coral transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 border border-forest-200 dark:border-zinc-700 flex items-center justify-center text-coral text-lg flex-shrink-0">+</div>
+            <div>
+              <div class="font-bold text-forest-800/50 dark:text-zinc-500 text-sm">학습 중</div>
+              <div class="text-xs text-forest-800/40 dark:text-zinc-600 mt-0.5">계속 추가 예정</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ PROJECTS (크림) ============ -->
+    <section id="projects" class="py-16 md:py-20 px-6 bg-cream dark:bg-zinc-900">
+      <div class="max-w-5xl mx-auto">
+
+        <div class="reveal section-label mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-coral">Portfolio</span>
+        </div>
+        <h2 class="reveal text-3xl md:text-4xl font-black tracking-tight text-forest-800 dark:text-white mb-2">프로젝트</h2>
+        <p class="reveal text-forest-800/60 dark:text-zinc-400 mb-10 text-sm">직접 만들고 시도해 본 것들입니다</p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <!-- 카드 1 -->
+          <div class="reveal group flex flex-col rounded-2xl bg-white dark:bg-zinc-800 border border-forest-100 dark:border-zinc-700 hover:shadow-xl hover:shadow-forest-700/10 transition-all duration-200 overflow-hidden hover:-translate-y-1">
+            <div class="h-28 bg-sunshine flex items-center justify-center text-5xl">🗂️</div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-forest-800 dark:text-white mb-2">팀 일정 관리 도구</h3>
+              <p class="text-sm text-forest-800/60 dark:text-zinc-400 leading-relaxed flex-1">
+                팀원들의 업무 일정을 한눈에 확인하고 등록할 수 있는 웹 기반 도구입니다. 캘린더 뷰와 목록 뷰를 지원합니다.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">HTML</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">CSS</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">JS</span>
+              </div>
+              <div class="mt-5 pt-4 border-t border-forest-100 dark:border-zinc-700 flex gap-4">
+                <a href="#" class="text-[11px] font-bold text-coral hover:text-forest-700 transition-colors flex items-center gap-1 uppercase tracking-widest">
+                  상세보기
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="#" class="text-[11px] font-bold text-forest-800/50 hover:text-forest-700 dark:text-zinc-500 transition-colors flex items-center gap-1 uppercase tracking-widest">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 카드 2 -->
+          <div class="reveal group flex flex-col rounded-2xl bg-white dark:bg-zinc-800 border border-forest-100 dark:border-zinc-700 hover:shadow-xl hover:shadow-forest-700/10 transition-all duration-200 overflow-hidden hover:-translate-y-1">
+            <div class="h-28 bg-coral flex items-center justify-center text-5xl">📊</div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-forest-800 dark:text-white mb-2">공정 모니터링 대시보드</h3>
+              <p class="text-sm text-forest-800/60 dark:text-zinc-400 leading-relaxed flex-1">
+                제조 공정의 주요 지표를 실시간으로 시각화하는 대시보드입니다. 차트와 상태 표시로 현황을 파악할 수 있습니다.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">HTML</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">JS</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">Chart.js</span>
+              </div>
+              <div class="mt-5 pt-4 border-t border-forest-100 dark:border-zinc-700 flex gap-4">
+                <a href="#" class="text-[11px] font-bold text-coral hover:text-forest-700 transition-colors flex items-center gap-1 uppercase tracking-widest">
+                  상세보기
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="#" class="text-[11px] font-bold text-forest-800/50 hover:text-forest-700 dark:text-zinc-500 transition-colors flex items-center gap-1 uppercase tracking-widest">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 카드 3 -->
+          <div class="reveal group flex flex-col rounded-2xl bg-white dark:bg-zinc-800 border border-forest-100 dark:border-zinc-700 hover:shadow-xl hover:shadow-forest-700/10 transition-all duration-200 overflow-hidden hover:-translate-y-1">
+            <div class="h-28 bg-forest-700 flex items-center justify-center text-5xl">📄</div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-forest-800 dark:text-white mb-2">팀 문서 정리 시스템</h3>
+              <p class="text-sm text-forest-800/60 dark:text-zinc-400 leading-relaxed flex-1">
+                팀 내 문서와 규정을 체계적으로 정리하고 검색할 수 있는 웹 문서 관리 시스템입니다. 마크다운 형식 지원.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">HTML</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">CSS</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-700 text-sunshine tracking-wider">MD</span>
+              </div>
+              <div class="mt-5 pt-4 border-t border-forest-100 dark:border-zinc-700 flex gap-4">
+                <a href="#" class="text-[11px] font-bold text-coral hover:text-forest-700 transition-colors flex items-center gap-1 uppercase tracking-widest">
+                  상세보기
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="#" class="text-[11px] font-bold text-forest-800/50 hover:text-forest-700 dark:text-zinc-500 transition-colors flex items-center gap-1 uppercase tracking-widest">
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ CONTACT (진한 그린) ============ -->
+    <section id="contact" class="py-16 md:py-20 px-6 bg-forest-700 dark:bg-zinc-950">
+      <div class="max-w-5xl mx-auto">
+
+        <div class="reveal section-label on-dark mb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-sunshine">Contact</span>
+        </div>
+        <h2 class="reveal text-3xl md:text-4xl font-black tracking-tight text-white mb-2">연락하기</h2>
+        <p class="reveal text-forest-100 mb-10 text-sm">궁금한 점이 있거나 이야기 나누고 싶으시면 언제든지 연락 주세요.</p>
+
+        <div class="grid sm:grid-cols-2 gap-3 max-w-lg">
+
+          <a href="mailto:jipjuc@gmail.com"
+            class="reveal group flex items-center gap-3 p-5 rounded-2xl bg-forest-800 border border-forest-600 hover:border-sunshine hover:bg-forest-900 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-sunshine flex items-center justify-center text-forest-800 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-white text-sm">이메일</div>
+              <div class="text-xs text-forest-100 group-hover:text-sunshine transition-colors mt-0.5">jipjuc@gmail.com</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/jipjuc" target="_blank" rel="noopener noreferrer"
+            class="reveal group flex items-center gap-3 p-5 rounded-2xl bg-forest-800 border border-forest-600 hover:border-coral hover:bg-forest-900 transition-all duration-200 hover:-translate-y-0.5">
+            <div class="w-10 h-10 rounded-xl bg-coral flex items-center justify-center text-white flex-shrink-0">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-white text-sm">GitHub</div>
+              <div class="text-xs text-forest-100 group-hover:text-coral transition-colors mt-0.5">github.com/jipjuc</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ============ FOOTER (더 진한 그린) ============ -->
+  <footer class="py-8 px-6 bg-forest-900 border-t border-forest-800">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="text-sm font-black tracking-tight text-sunshine">jipjuc<span class="text-white">.</span></span>
+      <span class="text-xs text-forest-100/70">© 2026 jipjuc · Built with HTML, Tailwind CSS &amp; JavaScript</span>
+    </div>
+  </footer>
+
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    (function () {
+      const html = document.documentElement;
+
+      /* ===== 다크모드 ===== */
+      function applyTheme(dark) {
+        html.classList.toggle('dark', dark);
+        ['icon-sun', 'icon-moon', 'icon-sun-m', 'icon-moon-m'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.toggle('hidden', id.indexOf('icon-sun') === 0 ? dark : !dark);
+        });
+      }
+
+      try {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved ? saved === 'dark' : prefersDark);
+      } catch (_) { applyTheme(false); }
+
+      function toggleTheme() {
+        const isDark = html.classList.contains('dark');
+        try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch (_) {}
+        applyTheme(!isDark);
+      }
+
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeBtnM = document.getElementById('theme-toggle-mobile');
+      if (themeBtn)  themeBtn.addEventListener('click', toggleTheme);
+      if (themeBtnM) themeBtnM.addEventListener('click', toggleTheme);
+
+
+      /* ===== 모바일 메뉴 ===== */
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          iconHamburger.classList.toggle('hidden', isOpen);
+          iconClose.classList.toggle('hidden', !isOpen);
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            iconHamburger.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+
+      /* ===== 활성 Nav 링크 ===== */
+      const allNavLinks = document.querySelectorAll('.nav-link');
+      function setActive(id) {
+        allNavLinks.forEach(function (link) {
+          const isActive = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('text-sunshine', isActive);
+          link.classList.toggle('font-bold', isActive);
+          link.classList.toggle('text-forest-100', !isActive);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+
+        ['hero', 'about', 'skills', 'projects', 'contact'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) sectionObserver.observe(el);
+        });
+      }
+
+
+      /* ===== 스크롤 reveal 애니메이션 ===== */
+      if ('IntersectionObserver' in window) {
+        html.classList.add('reveal-ready');
+
+        const revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const grid = entry.target.parentElement && entry.target.parentElement.classList.contains('grid')
+                ? entry.target.parentElement : null;
+              const delay = grid ? Array.prototype.indexOf.call(grid.children, entry.target) * 70 : 0;
+              setTimeout(function () { entry.target.classList.add('visible'); }, delay);
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -40px 0px', threshold: 0.01 });
+
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          revealObserver.observe(el);
+        });
+
+        /* 안전장치: 4초 후에도 안 보이는 .reveal는 강제로 보이게 */
+        setTimeout(function () {
+          document.querySelectorAll('.reveal:not(.visible)').forEach(function (el) {
+            el.classList.add('visible');
+          });
+        }, 4000);
+      }
+    })();
+  </script>
+
+</body>
+</html>
